@@ -1,6 +1,6 @@
 # Tooling
 
-The repository uses setuptools for packaging, Make for repeatable commands, Ruff plus formatter tooling for code quality, and GitHub Actions for continuous integration and publication.
+The repository uses setuptools for packaging, Make for repeatable commands, Ruff plus formatter tooling for code quality, and GitHub Actions for continuous integration, publication, and wiki automation.
 
 ## Packaging
 
@@ -70,10 +70,14 @@ graph LR
     Full --> Live[Live release gate]
     Release[Published release] --> Publish[publish.yml]
     Publish --> PyPI[Trusted PyPI publishing]
+    PushMain[Push to main] --> WikiRefresh[droid-wiki-refresh.yml]
+    WikiRefresh --> Droid[Factory Droid CLI]
+    Droid --> WikiUpload[Regenerated wiki]
 ```
 
 - `.github/workflows/ci.yml` runs on pushes and pull requests to `main`.
 - `.github/workflows/test.yml` runs daily and manually; it includes the full non-integration suite, a local live gate, an optional Atlas cloud smoke test, and benchmarks.
 - `.github/workflows/publish.yml` builds distributions and publishes through PyPI trusted publishing on a release or manual dispatch.
+- `.github/workflows/droid-wiki-refresh.yml` runs on every push to `main` with `contents: write` permission. It installs the Factory Droid CLI, sets a `Droid Wiki Bot` git identity (`user.name`/`user.email`) so automated wiki commits have a valid author, configures a Grove model from `secrets.GROVE_API_KEY`, and runs `droid exec --skip-permissions-unsafe --model "custom:Grove-Claude-Sonnet-5-0" "/wiki"` (with `FACTORY_API_KEY`, `GH_TOKEN`, and `GITHUB_TOKEN` in the job environment) to regenerate and upload this documentation automatically.
 
 See [Development workflow](how-to-contribute--development-workflow) for the PR sequence and [Deployment](deployment) for container and release behavior.

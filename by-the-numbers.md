@@ -1,6 +1,6 @@
 # By the numbers
 
-Data collected on 2026-08-23 from the repository snapshot at version 0.4.0.
+Data collected on 2026-08-23 (updated) from the repository snapshot at version 0.4.0.
 
 HybridRAG is a Python-only project with a substantial implementation and a comparatively compact test tree. The figures below are a snapshot, not a quality score.
 
@@ -13,8 +13,8 @@ HybridRAG is a Python-only project with a substantial implementation and a compa
 | Test files | 32 |
 | Language | 100% Python |
 | Supported Python | 3.11+ |
-| Commits | 90 |
-| History covered | 2025-12-15 to 2026-08-22 |
+| Commits | 98 |
+| History covered | 2025-12-15 to 2026-08-23 |
 | Contributors | 1 |
 | Current version | 0.4.0 |
 | Tags | 1 |
@@ -22,7 +22,7 @@ HybridRAG is a Python-only project with a substantial implementation and a compa
 | Optional-dependency groups | 9 |
 | Examples | 9 |
 | Notebooks | 5 |
-| CI workflows | 3 |
+| CI workflows | 4 |
 | Source TODO/FIXME/HACK comments | 0 |
 
 The project metadata and dependency groups are described in [Dependencies](reference--dependencies). The complete runtime settings are in [Configuration](reference--configuration).
@@ -59,21 +59,21 @@ These hotspots show where most behavior is concentrated: query orchestration, st
 | Feb 2026 | 1 |
 | Apr 2026 | 7 |
 | Jul 2026 | 10 |
-| Aug 2026 | 4 |
+| Aug 2026 | 12 |
 
 ```mermaid
 xychart-beta
     title "Commits by month"
     x-axis ["Dec 2025", "Jan 2026", "Feb 2026", "Apr 2026", "Jul 2026", "Aug 2026"]
     y-axis "Commits" 0 --> 60
-    bar [14, 54, 1, 7, 10, 4]
+    bar [14, 54, 1, 7, 10, 12]
 ```
 
 January accounts for 60% of the recorded commits and marks the main construction sprint. Later bursts are smaller and more focused on audits, onboarding, and release hardening; see [Project lore](lore).
 
 ## Delivery signals
 
-The repository has three GitHub Actions workflows: `.github/workflows/ci.yml`, `.github/workflows/publish.yml`, and `.github/workflows/test.yml`. Together they cover pull-request checks, scheduled and live tests, package validation, and PyPI publication.
+The repository has four GitHub Actions workflows: `.github/workflows/ci.yml`, `.github/workflows/publish.yml`, `.github/workflows/test.yml`, and `.github/workflows/droid-wiki-refresh.yml`. Together they cover pull-request checks, scheduled and live tests, package validation, PyPI publication, and automated wiki regeneration on pushes to `main`.
 
 The nine examples and five notebooks provide a sizeable learning surface relative to the 110 source files. The absence of TODO, FIXME, and HACK markers in source means known work is not tracked inline; contributors should use issues and ADRs rather than assuming the source contains a maintenance backlog.
 
