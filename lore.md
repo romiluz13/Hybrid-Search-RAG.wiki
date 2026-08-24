@@ -1,6 +1,6 @@
 # Project lore
 
-HybridRAG grew from an initial MongoDB-native RAG architecture into a release-hardened Python library over eight months. Its history is marked by one large construction sprint followed by audit, onboarding, and correctness passes.
+HybridRAG grew from an initial MongoDB-native RAG architecture into a release-hardened Python library over eight months. Its history is marked by one large construction sprint followed by audit, onboarding, correctness passes, and CI automation.
 
 ## Timeline
 
@@ -17,8 +17,8 @@ timeline
              : 123 findings, lint cleanup, E2E integration
     Jul 2026 : Onboarding and CI improvements
              : Zero-friction install, no-keys demo, embeddings endpoint support
-    Aug 2026 : Version 0.4.0
-             : Latest-first retrieval and security hardening
+    Aug 2026 : Version 0.4.0 and CI automation
+             : Latest-first retrieval, security hardening, wiki refresh CI
 ```
 
 ## Inception, December 2025
@@ -41,7 +41,7 @@ July's ten commits reduced setup friction. The repository added a zero-friction 
 
 ## Release hardening, August 2026
 
-Version 0.4.0 made latest-first retrieval behavior explicit. The final four commits hardened:
+Version 0.4.0 made latest-first retrieval behavior explicit. The release hardened:
 
 - latest-first search semantics and explicit capability failures;
 - tenant ownership boundaries during ingestion, retrieval, and deletion;
@@ -51,7 +51,9 @@ Version 0.4.0 made latest-first retrieval behavior explicit. The final four comm
 
 The policy is recorded in `docs/adr/0008-latest-first-search-capabilities.md`: requested retrieval semantics must execute as declared or fail with a typed error. Silent fallback is no longer acceptable when it could change ranking or remove mandatory evidence constraints.
 
-The rest of August added a `.github/workflows/droid-wiki-refresh.yml` workflow that regenerates this wiki automatically whenever `main` receives changes to source, docs, or examples, plus a repository-wide Ruff formatting pass with no behavioral changes.
+## CI automation, late August 2026
+
+After the v0.4.0 release, 11 commits (c1f5c94 through 1b472c8) added automated wiki generation to CI. The workflow at `.github/workflows/droid-wiki-refresh.yml` triggers on pushes to `main` that touch source, docs, examples, or notebooks, and can also be dispatched manually. It installs Factory Droid, configures a Grove GLM model, and runs `/wiki` to regenerate and publish this documentation. The initial setup required several iterations to resolve headless execution flags, git identity, GitHub token permissions, and path filters.
 
 ## Long-standing foundations
 

@@ -80,7 +80,7 @@ This uses `docker/docker-compose.local.yml` and exposes MongoDB Atlas Local at `
 
 ## CI/CD
 
-`.github/workflows/ci.yml` runs linting, Python 3.11/3.12 tests, smoke tests, main-branch integration tests, and package build validation. `.github/workflows/test.yml` adds scheduled live, cloud smoke, and benchmark jobs.
+`.github/workflows/ci.yml` runs linting, Python 3.11/3.12 tests, smoke tests, main-branch integration tests, and package build validation. `.github/workflows/test.yml` adds scheduled live, cloud smoke, and benchmark jobs. `.github/workflows/droid-wiki-refresh.yml` automatically regenerates and publishes the project wiki when source, docs, examples, or notebooks change on `main`, and can also be triggered manually.
 
 `.github/workflows/publish.yml` runs when a GitHub release is published or manually dispatched:
 

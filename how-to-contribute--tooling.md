@@ -70,13 +70,14 @@ graph LR
     Full --> Live[Live release gate]
     Release[Published release] --> Publish[publish.yml]
     Publish --> PyPI[Trusted PyPI publishing]
-    DocsPush[Push touching src, docs, examples] --> WikiRefresh[droid-wiki-refresh.yml]
-    WikiRefresh --> WikiCommit[Regenerated wiki committed to main]
+    SourceChange[Source/docs change on main] --> Wiki[droid-wiki-refresh.yml]
+    Wiki --> Droid[Factory Droid /wiki]
+    Droid --> WikiUpload[Wiki regenerated and uploaded]
 ```
 
 - `.github/workflows/ci.yml` runs on pushes and pull requests to `main`.
 - `.github/workflows/test.yml` runs daily and manually; it includes the full non-integration suite, a local live gate, an optional Atlas cloud smoke test, and benchmarks.
 - `.github/workflows/publish.yml` builds distributions and publishes through PyPI trusted publishing on a release or manual dispatch.
-- `.github/workflows/droid-wiki-refresh.yml` runs on pushes to `main` that touch `src/`, `docs/`, `examples/`, `notebooks/`, or top-level project files (`README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `pyproject.toml`, `requirements.txt`). It installs Factory Droid, configures a Grove model, and runs `droid exec "/wiki"` to regenerate the `droid-wiki/` directory in place.
+- `.github/workflows/droid-wiki-refresh.yml` regenerates and publishes this wiki when source, docs, examples, or notebooks change on `main`. It installs Factory Droid, configures a Grove GLM model, and runs the `/wiki` command. Can also be triggered manually via `workflow_dispatch`.
 
 See [Development workflow](how-to-contribute--development-workflow) for the PR sequence and [Deployment](deployment) for container and release behavior.
