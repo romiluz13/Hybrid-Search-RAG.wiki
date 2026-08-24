@@ -51,6 +51,8 @@ Version 0.4.0 made latest-first retrieval behavior explicit. The final four comm
 
 The policy is recorded in `docs/adr/0008-latest-first-search-capabilities.md`: requested retrieval semantics must execute as declared or fail with a typed error. Silent fallback is no longer acceptable when it could change ranking or remove mandatory evidence constraints.
 
+The rest of August added a `.github/workflows/droid-wiki-refresh.yml` workflow that regenerates this wiki automatically whenever `main` receives changes to source, docs, or examples, plus a repository-wide Ruff formatting pass with no behavioral changes.
+
 ## Long-standing foundations
 
 The single-database design and async engine abstractions date to the first development era and remain central. MongoDB still stores documents, chunks, graph nodes, graph edges, vector data, status records, and LLM cache entries. The storage implementations in `src/hybridrag/engine/kg/mongo_impl.py` continue to expose asynchronous operations throughout.

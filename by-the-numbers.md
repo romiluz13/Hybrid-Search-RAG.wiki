@@ -1,6 +1,6 @@
 # By the numbers
 
-Data collected on 2026-08-23 (updated) from the repository snapshot at version 0.4.0.
+Data collected on 2026-08-24 from the repository snapshot at version 0.4.0.
 
 HybridRAG is a Python-only project with a substantial implementation and a comparatively compact test tree. The figures below are a snapshot, not a quality score.
 
@@ -8,13 +8,13 @@ HybridRAG is a Python-only project with a substantial implementation and a compa
 
 | Measure | Value |
 | --- | ---: |
-| Python code | 61,321 lines |
+| Python code | 61,309 lines |
 | Source files | 110 |
 | Test files | 32 |
 | Language | 100% Python |
 | Supported Python | 3.11+ |
-| Commits | 98 |
-| History covered | 2025-12-15 to 2026-08-23 |
+| Commits | 99 |
+| History covered | 2025-12-15 to 2026-08-24 |
 | Contributors | 1 |
 | Current version | 0.4.0 |
 | Tags | 1 |
@@ -34,7 +34,7 @@ xychart-beta
     title "Python lines of code"
     x-axis ["Python"]
     y-axis "Lines" 0 --> 65000
-    bar [61321]
+    bar [61309]
 ```
 
 The six largest Python files are concentrated in the engine and API implementation:
@@ -43,10 +43,10 @@ The six largest Python files are concentrated in the engine and API implementati
 | --- | ---: |
 | `src/hybridrag/engine/operate.py` | 5,246 |
 | `src/hybridrag/engine/base_engine.py` | 4,118 |
-| `src/hybridrag/engine/kg/mongo_impl.py` | 4,108 |
-| `src/hybridrag/engine/utils.py` | 3,436 |
+| `src/hybridrag/engine/kg/mongo_impl.py` | 4,106 |
+| `src/hybridrag/engine/utils.py` | 3,434 |
 | `src/hybridrag/engine/api/routers/document_routes.py` | 3,255 |
-| `src/hybridrag/core/rag.py` | 2,853 |
+| `src/hybridrag/core/rag.py` | 2,851 |
 
 These hotspots show where most behavior is concentrated: query orchestration, storage, shared engine utilities, document APIs, and the public `HybridRAG` facade. Changes in these files deserve focused regression tests.
 
@@ -59,17 +59,17 @@ These hotspots show where most behavior is concentrated: query orchestration, st
 | Feb 2026 | 1 |
 | Apr 2026 | 7 |
 | Jul 2026 | 10 |
-| Aug 2026 | 12 |
+| Aug 2026 | 13 |
 
 ```mermaid
 xychart-beta
     title "Commits by month"
     x-axis ["Dec 2025", "Jan 2026", "Feb 2026", "Apr 2026", "Jul 2026", "Aug 2026"]
     y-axis "Commits" 0 --> 60
-    bar [14, 54, 1, 7, 10, 12]
+    bar [14, 54, 1, 7, 10, 13]
 ```
 
-January accounts for 60% of the recorded commits and marks the main construction sprint. Later bursts are smaller and more focused on audits, onboarding, and release hardening; see [Project lore](lore).
+January accounts for over half of the recorded commits and marks the main construction sprint. Later bursts are smaller and more focused on audits, onboarding, and release hardening; see [Project lore](lore).
 
 ## Delivery signals
 
@@ -81,5 +81,5 @@ The nine examples and five notebooks provide a sizeable learning surface relativ
 
 - The engine is mature enough to have separate public API, engine API, storage, graph, and retrieval layers, but several large files remain high-risk change areas.
 - The project is maintained by one contributor, so explicit tests, ADRs, and release gates carry more continuity than informal team knowledge.
-- Most activity happened in short, intensive periods. The August 2026 release work focused on retrieval correctness and tenant boundaries rather than broad feature expansion.
+- Most activity happened in short, intensive periods. The August 2026 work started with retrieval correctness and tenant boundaries for the 0.4.0 release, then shifted to CI upkeep: a repository-wide Ruff formatting pass and a new `droid-wiki-refresh.yml` workflow that regenerates this wiki on every push to `main`.
 - The test-file count is about 29% of the source-file count. File counts do not measure coverage, so use the commands in [Testing](how-to-contribute--testing) for change-specific validation.
